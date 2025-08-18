@@ -59,7 +59,7 @@ in
       };
     };
   };
-  config = {
+  config = lib.mkIf cfg.enable {
     systemd.services.networkd-ipmon = {
       after = [ "network.target" ];
       wantedBy = [ "multi-user.target" ];
